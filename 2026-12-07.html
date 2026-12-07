@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<title>Twitter Digest — 2026-12-07</title>
+<style>
+  :root {
+    --bg: #fff;
+    --card: #f7f9f9;
+    --card-hover: #ebeef0;
+    --border: #cfd9de;
+    --text: #0f1419;
+    --dim: #536471;
+    --link: #1d9bf0;
+    --accent: #ff6b35;
+    --quote: #f5f5f5;
+    --highlight: #fff8e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15202b;
+      --card: #1e2732;
+      --card-hover: #2a3441;
+      --border: #38444d;
+      --text: #f7f9f9;
+      --dim: #8899a6;
+      --link: #1d9bf0;
+      --accent: #ff8c5a;
+      --quote: #22303c;
+      --highlight: #2a2418;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15202b;
+    --card: #1e2732;
+    --card-hover: #2a3441;
+    --border: #38444d;
+    --text: #f7f9f9;
+    --dim: #8899a6;
+    --link: #1d9bf0;
+    --accent: #ff8c5a;
+    --quote: #22303c;
+    --highlight: #2a2418;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 17px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 14px 64px;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 6px; line-height: 1.2; }
+  h2 { font-size: 1.35rem; margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); font-weight: 700; }
+  h2 .count { color: var(--dim); font-weight: 400; font-size: 0.85rem; }
+  p { margin: 8px 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:active, a:hover { text-decoration: underline; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85rem; padding: 2px 6px; background: var(--card); border-radius: 4px; }
+  .dim { color: var(--dim); }
+
+  .hero {
+    background: linear-gradient(135deg, var(--accent), #ff4500);
+    color: white;
+    padding: 22px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+  .hero h1 { color: white; margin-bottom: 8px; }
+  .hero-sub { font-size: 1.05rem; opacity: 0.95; margin: 4px 0; font-weight: 500; }
+  .hero-stats { font-size: 0.9rem; opacity: 0.85; margin-top: 8px; }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 28px;
+    padding: 10px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .toc a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .toc a:hover { background: var(--card-hover); text-decoration: none; }
+
+  .post {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  section#highlights .post {
+    background: var(--highlight);
+    border-color: var(--accent);
+  }
+  .post-head {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .avatar.placeholder {
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .post-meta { flex: 1; min-width: 0; }
+  .post-name { font-weight: 700; font-size: 1rem; }
+  .post-handle { color: var(--dim); font-size: 0.85rem; }
+  .tag {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(29, 155, 240, 0.15);
+    color: var(--link);
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+  .tag.rt { background: rgba(0, 186, 124, 0.15); color: #00ba7c; }
+  .tag.q { background: rgba(255, 107, 53, 0.15); color: var(--accent); }
+
+  .summary {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin: 12px 0 8px;
+  }
+  .quote {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--dim);
+    background: var(--quote);
+    font-style: italic;
+    color: var(--dim);
+    font-size: 0.95rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .media-wrap {
+    margin: 12px -4px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .media {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .why {
+    margin: 12px 0;
+    padding: 12px 14px;
+    background: rgba(255, 107, 53, 0.08);
+    border-left: 3px solid var(--accent);
+    font-size: 0.92rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .why-label {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .view-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 0;
+    min-height: 36px;
+    line-height: 24px;
+  }
+
+  .handle-summary {
+    color: var(--dim);
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  .firehose-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 10px 0;
+    padding: 14px 18px;
+  }
+  .firehose-section summary {
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px 0;
+    list-style: none;
+    user-select: none;
+  }
+  .firehose-section summary::before { content: "▶"; display: inline-block; transition: transform 0.15s; margin-right: 8px; color: var(--dim); font-size: 0.7rem; }
+  .firehose-section[open] summary::before { transform: rotate(90deg); }
+  .firehose-section ul { margin: 12px 0 0; padding-left: 24px; }
+  .firehose-section li { margin: 6px 0; font-size: 0.95rem; line-height: 1.5; }
+
+  #notes ul { padding-left: 24px; }
+  #notes li { margin: 8px 0; font-size: 0.95rem; color: var(--dim); }
+
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--dim); font-size: 0.85rem; text-align: center; }
+  .missing { color: red; padding: 8px; }
+
+  @media (min-width: 600px) {
+    html { font-size: 16.5px; }
+    .media-wrap { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>📨 Twitter Feed Digest</h1>
+  <p class="hero-sub">December 7, 2026 — daily feed</p>
+  <p class="hero-stats">155 posts · 23 handles · 6 Dec 16:51 UTC → 7 Dec 17:00 UTC; exact saved boundary reached</p>
+</header><nav class="toc">
+  <a href="#highlights">🔥 Must-read</a>
+  <a href="#foryou">🧠 For You</a>
+  <a href="#h-GergelyOrosz">@GergelyOrosz</a><a href="#h-perrymetzger">@perrymetzger</a><a href="#h-Plinz">@Plinz</a><a href="#h-obviyus">@obviyus</a><a href="#h-Gegam245074">@Gegam245074</a><a href="#h-OmarShahine">@OmarShahine</a><a href="#h-vivmarquez">@vivmarquez</a><a href="#h-github">@github</a><a href="#h-EvgenyFeldman">@EvgenyFeldman</a><a href="#h-mongwo1991">@mongwo1991</a><a href="#h-DutchNewsNL">@DutchNewsNL</a>
+  <a href="#firehose">📊 Firehose</a>
+  <a href="#notes">📌 Notes</a>
+</nav><section id="highlights"><h2>🔥 Must-read</h2>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2051404708766507008/ATxxTJXO_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">GitHub</div>
+      <div class="post-handle">@github · 2026-12-06 </div>
+    </div>
+  </header>
+  <p class="summary">GitHub's Agent Host Protocol separates an agent's lifetime from an editor window and lets multiple clients share its session. The engineering write-up describes server-authoritative, reducer-based state with acknowledged actions for reconnection, plus independent TypeScript and Rust hosts whose integration exposed real portability gaps.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> A concrete architecture for work that survives closing a window, changing devices and reconnecting; a second implementation tests whether a protocol is genuinely portable.</div>
+  <a class="view-link" href="https://x.com/github/status/2129647061729468802" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1854968611628367872/5YTRWqck_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Scott Hanselman </div>
+      <div class="post-handle">@shanselman · 2026-12-06 </div>
+    </div>
+  </header>
+  <p class="summary">Hanselman reports running a quantised Qwen coding model locally with OpenCode and polystrata on a 16 GB RTX 4080. Across the replies he discusses alternative quantisations, WindowsML's automatic local-model setup, and a review that he says completed correctly in 6.5 minutes instead of 30–45 minutes of tedious manual work. These are his own trials, not a controlled comparison.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/media/HY5MwwEa8AAWA1t?format=jpg&amp;name=small" alt="" loading="lazy"></div>
+  <div class="why"><span class="why-label">Why it matters:</span> Useful hardware and workflow details for trying local coding assistance without treating one successful review as a general benchmark.</div>
+  <a class="view-link" href="https://x.com/shanselman/status/2129724326735950062" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/378800000261649705/be9cc55e64014e6d7663c50d7cb9fc75_normal.jpeg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Simon Willison</div>
+      <div class="post-handle">@simonw · 2026-12-06 </div>
+    </div>
+  </header>
+  <p class="summary">Willison demonstrates Datasette Apps: HTML-and-JavaScript applications inside Datasette that can query the underlying data, in the style of Claude Artifacts. He connects the demo to Datasette Agent and says both the copy-and-paste prompts and the assistant can work with local models; he has been trying llama-server and Qwen 4.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> A compact path from a SQLite database to an interactive, AI-assisted application, with a local-inference option.</div>
+  <a class="view-link" href="https://x.com/simonw/status/2129697003789779187" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2042521108067352576/3rv2_9m1_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">vitalik.eth</div>
+      <div class="post-handle">@VitalikButerin · 2026-12-07 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Buterin examines an AI-generated sub-n-log-n multiplication algorithm to understand what advanced AI mathematics actually looks like. His interpretation is that it combines many familiar mathematical components at once; the same complexity can produce enormous constant factors. He expects diminishing practical returns from increasingly elaborate algorithms and a new cryptographic equilibrium, an argument rather than a proof that cryptography is safe.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> Separates an asymptotic breakthrough from an algorithm that is useful at real input sizes.</div>
+  <a class="view-link" href="https://x.com/VitalikButerin/status/2129805681176051802" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1875660540170653696/NlbgVDE8_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Valentin Ignatev</div>
+      <div class="post-handle">@valigo · 2026-12-07 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Ignatev reports a company of roughly 100–200 people replacing Slack with its own AI-built chat tool. Staff can request fixes or features inside the app, which enter an implementation queue approved by one responsible person; the contact says the result is faster and better suited to them. It is a second-hand account, without an independent cost or reliability audit.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> The interesting organisational pattern is a short path from an internal user's request to an explicitly approved software change.</div>
+  <a class="view-link" href="https://x.com/valigo/status/2129779173442941357" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2083758240438034432/jftC9Zal_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Autumn Moulder</div>
+      <div class="post-handle">@amoulder · 2026-12-06 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Responding to Will Larson's security strategy, Autumn Moulder argues that detection speed is the first problem to fix, defence in depth matters more than ever, and a defensive shield should be deployable at least as quickly as a feature. She supports designing out whole categories of weakness rather than repeatedly patching individual instances.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> A practical test for a security programme: can the defensive delivery path keep pace with product delivery?</div>
+  <a class="view-link" href="https://x.com/amoulder/status/2129628951811403862" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-GergelyOrosz"><h2><a href="https://x.com/GergelyOrosz" target="_blank" rel="noopener">@GergelyOrosz</a> <span class="count">7 posts · 2 featured</span></h2><p class="handle-summary">Software-factory terminology, broader industry reporting and Hungarian politics.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/673095429748350976/ei5eeouV_normal.png" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Gergely Orosz</div>
+      <div class="post-handle">@GergelyOrosz · 2026-12-06 <span class="tag q">💬 Quote</span></div>
+    </div>
+  </header>
+  <p class="summary">Orosz argues that software reporting should look beyond venture-backed technology companies: he points to a traditional paint manufacturer's one-developer software factory, bootstrapped businesses, proprietary trading and tiny game studios. He also asks what people mean by 'software factory', warning that the label is becoming overloaded.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/media/HYCFsUXWkAA9JSw?format=jpg&amp;name=900x900" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/GergelyOrosz/status/2129703206380847548" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/673095429748350976/ei5eeouV_normal.png" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Gergely Orosz</div>
+      <div class="post-handle">@GergelyOrosz · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Orosz argues that Orban's alignment with Putin and portrayal of Ukraine as an enemy misread Hungary's electorate. He recalls campaign posters depicting opposition leader Peter Magyar as a 'Hungarian Zelensky' and says the comparison backfired; this is his political interpretation, not a neutral account of every factor in the election.</p>
+
+
+
+  <a class="view-link" href="https://x.com/GergelyOrosz/status/2129959135248597240" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-perrymetzger"><h2><a href="https://x.com/perrymetzger" target="_blank" rel="noopener">@perrymetzger</a> <span class="count">1 posts · 1 featured</span></h2><p class="handle-summary">AI cryptography restrictions: one debate, grouped across followed voices.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/780044770/me-in-tux-cropped_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Perry E. Metzger</div>
+      <div class="post-handle">@perrymetzger · 2026-12-06 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Reported limits on frontier-lab cryptography research prompt a shared challenge: Metzger argues that the NSA lacks regulatory authority to prohibit the work, while eigenrobot doubts it would pause its own research. Bach asks why infrastructure hardening would follow rumours from commercial labs if intelligence agencies already had comparable capabilities, and why adversaries would freeze their research. The captured posts establish these reactions, not independent confirmation of the underlying reported restrictions.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/media/HY4f4klXYAAXovt?format=jpg&amp;name=small" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/perrymetzger/status/2129674734480859349" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-Plinz"><h2><a href="https://x.com/Plinz" target="_blank" rel="noopener">@Plinz</a> <span class="count">6 posts · 1 featured</span></h2><p class="handle-summary">Satire about the limits of AI-text detection.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1924626291078389760/CXMHFvej_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Joscha Bach</div>
+      <div class="post-handle">@Plinz · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Bach satirises Pangram-style AI-text detection by imagining it accusing Schmidhuber's 1992 writing, ancient mathematics and historical texts of being machine-generated. The connected jokes target false positives and the absurdity of treating stylistic classification as reliable proof of authorship; they are not reports of those tests actually occurring.</p>
+
+
+
+  <a class="view-link" href="https://x.com/Plinz/status/2129864795688206541" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-obviyus"><h2><a href="https://x.com/obviyus" target="_blank" rel="noopener">@obviyus</a> <span class="count">1 posts · 1 featured</span></h2><p class="handle-summary">Prompt preparation as an explicit tool.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2017100664984186880/orbYx-3U_bigger.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Ayaan Zaidi</div>
+      <div class="post-handle">@obviyus · 2026-12-07 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Zaidi ports a prompt-improvement workflow to OpenClaw: a forked chat first reads the code and conversation, reuses a warm cache, and prepares a more detailed prompt. The example builds on Nico Bailon's Pi extension; it proposes a context-gathering step before execution rather than simply asking the same vague question more forcefully.</p>
+
+
+
+  <a class="view-link" href="https://x.com/obviyus/status/2129805343438098649" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-Gegam245074"><h2><a href="https://x.com/Gegam245074" target="_blank" rel="noopener">@Gegam245074</a> <span class="count">1 posts · 1 featured</span></h2><p class="handle-summary">A practitioner's guide to working with a literal coding model.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2047937980925632513/0D6ZqgJ0_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Gegam</div>
+      <div class="post-handle">@Gegam245074 · 2026-12-07 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Gegam recommends approaching Astra with an explicit problem investigation, agreeing a plan before implementation, and asking it to organise rough material and audit its own work. He also advises stating code-quality preferences and supplying new information mid-task. His strong comparisons with other models are personal experience, not benchmark evidence or guarantees of flawless execution.</p>
+
+
+
+  <a class="view-link" href="https://x.com/Gegam245074/status/2129746949481840656" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-OmarShahine"><h2><a href="https://x.com/OmarShahine" target="_blank" rel="noopener">@OmarShahine</a> <span class="count">1 posts · 1 featured</span></h2><p class="handle-summary">A first-hand impression of an assistant wearable.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1451880742/OmarShahineSquare_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Omar Shahine</div>
+      <div class="post-handle">@OmarShahine · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">After a weekend with the Muse charm, Shahine says its cellular connection, camera and assistant with browser/computer access make it the first device beyond a phone that he can imagine relying on. He sees Meta as ahead of Apple here; that is his product assessment, not an independently tested capability comparison.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/media/HY6X51PbMAEL02x?format=jpg&amp;name=small" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/OmarShahine/status/2129807002604065044" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-vivmarquez"><h2><a href="https://x.com/vivmarquez" target="_blank" rel="noopener">@vivmarquez</a> <span class="count">1 posts · 1 featured</span></h2><p class="handle-summary">A small multimodal model on inexpensive local hardware.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1702611993327251456/PUUuOA4W_bigger.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Viviana Márquez</div>
+      <div class="post-handle">@vivmarquez · 2026-12-07 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Márquez shows LFM3-Omni-2B running on a Raspberry Pi 5 around NeurIPS. The useful substance is the on-device demonstration; the post does not supply latency, power-consumption or quality measurements.</p>
+
+
+
+  <a class="view-link" href="https://x.com/vivmarquez/status/2129849574571327588" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-github"><h2><a href="https://x.com/github" target="_blank" rel="noopener">@github</a> <span class="count">2 posts · 1 featured</span></h2><p class="handle-summary">Two open-source projects to explore.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2051404708766507008/ATxxTJXO_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">GitHub</div>
+      <div class="post-handle">@github · 2026-12-06 </div>
+    </div>
+  </header>
+  <p class="summary">GitHub introduces Replica and the Open Source Accessibility Framework in a write-up about collaborative open-source development. The post is a pointer to the projects, rather than a detailed technical comparison.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2128532867269480448/nYf7KtOu?format=jpg&amp;name=small" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/github/status/2129694876358836288" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-EvgenyFeldman"><h2><a href="https://x.com/EvgenyFeldman" target="_blank" rel="noopener">@EvgenyFeldman</a> <span class="count">4 posts · 2 featured</span></h2><p class="handle-summary">Смертная казнь, разрушенные институты и политические эвфемизмы.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1950960808357208064/7qCHhg5D_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Feldman</div>
+      <div class="post-handle">@EvgenyFeldman · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Фельдман различает отказ от смертной казни как института правового государства и личное отношение к Путину. Он предпочёл бы выдачу по ордеру МУС и заключение, но считает этот исход маловероятным; в гипотетическом выборе между гибелью Путина и его бегством на остров предпочитает первое. Это позиция автора в споре, а не правовой вывод или одобрение насилия со стороны дайджеста.</p>
+
+
+
+  <a class="view-link" href="https://x.com/EvgenyFeldman/status/2129962022288708067" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1965912244262170624/7NoruMt1_bigger.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Feldman</div>
+      <div class="post-handle">@EvgenyFeldman · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Фельдман иронизирует над предложением отказаться от термина friendly fire, сравнивая его с «отрицательным ростом». В приложенном пояснении читателей отмечено, что friendly обозначает свои или союзные силы, а не доброжелательный характер обстрела.</p>
+
+
+
+  <a class="view-link" href="https://x.com/EvgenyFeldman/status/2129904300952338474" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-mongwo1991"><h2><a href="https://x.com/mongwo1991" target="_blank" rel="noopener">@mongwo1991</a> <span class="count">1 posts · 1 featured</span></h2><p class="handle-summary">Читательская рекомендация книги о фотожурналистике.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Mongwo</div>
+      <div class="post-handle">@mongwo1991 · 2026-12-06 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Читатель рекомендует «Мечтателей против космонавтов» Евгения Фельдмана: случайно открыл книгу посередине, дочитал до конца и затем вернулся к началу. Название восстановлено из открытого родительского поста; речь о работе фотожурналистом в России, Украине и Беларуси.</p>
+
+
+
+  <a class="view-link" href="https://x.com/mongwo1991/status/2129642945456325049" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="h-DutchNewsNL"><h2><a href="https://x.com/DutchNewsNL" target="_blank" rel="noopener">@DutchNewsNL</a> <span class="count">13 posts · 11 featured</span></h2><p class="handle-summary">Dutch transport, industry, policy, equality and public safety.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Heavy fog brings a yellow weather warning and dozens of cancellations or delays at Schiphol. The two updates describe the same disruption.</p>
+
+
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129862463248089162" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">A hydrogen-pipeline fire shuts part of a Dutch port area; the report warns that it could continue burning for days.</p>
+
+
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129867716894806105" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Nieuwsuur reports that militant farmers used a WhatsApp group to exchange information about disrupting train services before September's railway sabotage. This is attributed reporting about the group's activity, not a finding about farmers generally.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129858081429299200/eBHitJJl?format=jpg&amp;name=240x240" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129858070868062452" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Trade minister Sjoerdsma plans to visit the US to lobby against the Match Act. The daily newsletter repeats this story alongside the cold-case appeal and Jetten's LGBT comments, which are summarised separately below.</p>
+
+
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129949993326833815" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Police receive 500 tips after publicising a murder cold case dating from 1995.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129868911231295488/OGIXIPdc?format=jpg&amp;name=360x360" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129917391094108314" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">The share of women among professors is increasing, but the report says a glass ceiling continues to limit progress.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129913264599408640/Il1-ZVNS?format=jpg&amp;name=240x240" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129913248136798457" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Jetten describes standing up for the LGBT community as a personal task.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129909716553797632/u0NpNxIh?format=jpg&amp;name=240x240" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129909708332912750" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">A Dutch cruise ship resumes sailing after spending 24 hours stuck in the Amazon.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129896099296968704/S9-_cDjs?format=jpg&amp;name=240x240" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129896091478851630" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Coronavirus cases are rising in the Netherlands, with the captured report describing symptoms as mild.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129851845359124480/kJWAE2ku?format=jpg&amp;name=240x240" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129851838480478530" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">A Europol operation against a human-trafficking ring includes an arrest in the Netherlands.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129846691780001792/VS35XXxb?format=jpg&amp;name=240x240" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129846679931068607" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1213480365526061057/H4dt2ukQ_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">DutchNews.NL</div>
+      <div class="post-handle">@DutchNewsNL · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Xavi warns that the Netherlands' Euro qualifiers will be difficult despite what appears to be a favourable draw.</p>
+
+  <div class="media-wrap"><img class="media" src="https://pbs.twimg.com/card_img/2129959615731298304/G4xfiiDj?format=jpg&amp;name=240x240" alt="" loading="lazy"></div>
+
+  <a class="view-link" href="https://x.com/DutchNewsNL/status/2129959588841574734" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="foryou"><h2>🧠 For You picks <span class="count">6 · algorithmic feed</span></h2><p class="handle-summary">Algorithmic suggestions collected separately after the Following cutoff. Previously shown posts excluded for 14 days; no repeated Following cards.</p>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1963308530364035072/DnzuJPZc_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">mathieu</div>
+      <div class="post-handle">@mathieu_brglt · 2026-12-04 <span class="tag rt">🔁 Repost</span></div>
+    </div>
+  </header>
+  <p class="summary">Mathieu describes OpenAI's experimental mcpfs as a filesystem interface to MCP: tools become executable commands, resources become files and skills become directories. Agents can discover documentation on demand and compose outputs with familiar Unix tools, reducing the need to expose every tool definition upfront without changing MCP itself.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> A concrete alternative interface for tool discovery and composition; the claimed benefits still need testing in a real workload.</div>
+  <a class="view-link" href="https://x.com/mathieu_brglt/status/2128986533965525300" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1611822111244394501/FPoGlTb4_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Jiacheng Zhu</div>
+      <div class="post-handle">@JiachengZhu_ML · 2026-12-06 </div>
+    </div>
+  </header>
+  <p class="summary">Mini-Frontier-Lab proposes a benchmark for agents conducting AI research and training models from scratch: 29 open-ended tasks with eight H100/H200 GPUs and up to 14 hours per task, plus a chained environment spanning 54 hours on eight H200s. The announcement describes the evaluation setup, not proof that autonomous research is solved.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> Tests long-running experimental work and resource use rather than a short coding puzzle.</div>
+  <a class="view-link" href="https://x.com/JiachengZhu_ML/status/2129615097903317421" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2105783660914122752/qyF3N1l8_bigger.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Charles Lamanna</div>
+      <div class="post-handle">@clamanna · 2026-12-07 <span class="tag q">💬 Quote</span></div>
+    </div>
+  </header>
+  <p class="summary">Charles Lamanna argues that customers should control the data powering their agents and reuse it across their chosen AI tools. He points to Microsoft's work with OpenAI, Notion and NVIDIA on open, interoperable context standards; this is a direction and collaboration announcement, not evidence that every product already interoperates.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> Data portability and ownership belong in agent architecture decisions alongside model choice.</div>
+  <a class="view-link" href="https://x.com/clamanna/status/2129986510996873683" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1892686513730695168/uz53BqWw_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Arshia Afzal @ Neurips 2026 </div>
+      <div class="post-handle">@rshia_afz · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Ark uses a learned token-by-token router to choose between an exact KV cache and compression into recurrent state, reading both memories within a head rather than alternating separate layer types. The authors report gains across 400M–2B models and 90% token compression; these are their research claims, not independently reproduced results here.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> An architectural approach to deciding which context deserves expensive exact memory.</div>
+  <a class="view-link" href="https://x.com/rshia_afz/status/2129987192533745757" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/2082851001137299456/Dpw_BAjO_bigger.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Abhishek (key/value)</div>
+      <div class="post-handle">@StalwartCoder · 2026-12-07 </div>
+    </div>
+  </header>
+  <p class="summary">Abhishek recommends Simon Willison's Agentic Engineering Patterns guide for test-driven development, subagents, Git workflows, understanding generated code and avoiding common failure patterns. The recommendation favours repeatable engineering practice over collecting ever more prompt templates.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> A practical reference to consult while reviewing an agent-assisted development workflow.</div>
+  <a class="view-link" href="https://x.com/StalwartCoder/status/2129984784239562813" target="_blank" rel="noopener">View on X →</a>
+</article>
+<article class="post">
+  <header class="post-head">
+    <img class="avatar" src="https://pbs.twimg.com/profile_images/1978335584331632640/ypKkHeVF_normal.jpg" alt="" loading="lazy">
+    <div class="post-meta">
+      <div class="post-name">Steve Yegge</div>
+      <div class="post-handle">@Steve_Yegge · 2026-12-06 </div>
+    </div>
+  </header>
+  <p class="summary">Yegge recommends Speaker for the Dead as both a strong story and a book with surprisingly relevant ideas about AI, then adds Hyperion. He is less enthusiastic about the rest of the Ender series and speculates that AI will eventually bring more unadapted science fiction to the screen.</p>
+
+
+  <div class="why"><span class="why-label">Why it matters:</span> Two specific fiction recommendations, with the adaptation prediction kept separate from the reading advice.</div>
+  <a class="view-link" href="https://x.com/Steve_Yegge/status/2129507075424424198" target="_blank" rel="noopener">View on X →</a>
+</article></section><section id="firehose"><h2>📊 High-volume firehose</h2><details class="firehose-section">
+    <summary><strong>@UK_news</strong> — 102 posts <span class="dim">(Combined BBC and Sky coverage, including outlet reposts; UK-focused stories only)</span></summary>
+    <ul><li><a href="https://x.com/SkyNews/status/2129844592551789046" target="_blank" rel="noopener">Oxfordshire barracks: a suspicious package prompts evacuation and a bomb-disposal response at Didcot; counter-terror police investigate, and the later BBC report says the New IRA is suspected of sending a letter bomb.</a></li><li><a href="https://x.com/SkyNews/status/2129818203190702453" target="_blank" rel="noopener">NHS corridor care: hospital leaders have a month to draw up plans, with more than a third of trusts expected to eliminate emergency-department corridor care by March and all trusts within two years. The government proposes naming and shaming hospitals with high rates.</a></li><li><a href="https://x.com/SkyNews/status/2129859727207051686" target="_blank" rel="noopener">UK health inequality: Professor Michael Marmot discusses the widening gap in health outcomes. The captured teaser does not contain his explanation in enough detail to reproduce it.</a></li><li><a href="https://x.com/BBCNews/status/2129825565137895705" target="_blank" rel="noopener">UK–Ukraine talks: Zelensky visits London for defence discussions, warns that Russia views Britain with hostility, and meets a prime minister calling for an end to the war. Newspaper coverage repeats that UK-focused warning.</a></li><li><a href="https://x.com/BBCNews/status/2129895783830835530" target="_blank" rel="noopener">UK maritime defence: the RAF shoots down a drone reported to be heading towards Britain's largest warship in the Red Sea.</a></li><li><a href="https://x.com/RidgeandFrost/status/2129842553474236426" target="_blank" rel="noopener">UK AI policy: the health secretary argues that AI safety should be treated internationally like nuclear safety, saying technological development has outpaced expectations.</a></li><li><a href="https://x.com/SkyNews/status/2129942595400761765" target="_blank" rel="noopener">UK outsourcing: Capita's lenders hire FTI Consulting as the company faces a possible emergency cash call.</a></li><li><a href="https://x.com/SkyNews/status/2129972722943905993" target="_blank" rel="noopener">English Channel deaths: Kent Police arrest a 35-year-old man on suspicion of manslaughter after two men die during a small-boat crossing. The duplicate breaking-news posts are combined.</a></li><li><a href="https://x.com/SkyNews/status/2129641111857590735" target="_blank" rel="noopener">Manchester City financial case: the published judgment details sham-contract findings and a circle of club officials; Sky questions former manager Roberto Mancini about findings that his salary was understated by more than £8 million.</a></li><li><a href="https://x.com/BBCNews/status/2129899144416227560" target="_blank" rel="noopener">Liverpool ownership: a Jeff Bezos consortium wins regulatory approval to buy a stake in the club. Sky puts the deal at £2 billion and names the Football Regulator, Premier League and WSL among the approving bodies.</a></li><li><a href="https://x.com/SkyNews/status/2129903847497683346" target="_blank" rel="noopener">England goalkeeper Jordan Pickford receives an £86,000 fine and five penalty points after admitting careless driving in his Lamborghini. Repeated BBC and Sky updates are merged.</a></li><li><a href="https://x.com/SkyNews/status/2129639444949119443" target="_blank" rel="noopener">Euro 2028: the UK home nations and Ireland learn their qualifying paths. England's opponents depend on their Nations League outcome; the BBC lists Sweden, Romania and Belarus if England beat Norway.</a></li><li><a href="https://x.com/BBCNews/status/2129826736275640458" target="_blank" rel="noopener">Scottish politics: Peter Murrell seeks to settle a proceeds-of-crime action as soon as possible; related coverage examines what will happen to the motorhome.</a></li><li><a href="https://x.com/BBCNews/status/2129845952353624302" target="_blank" rel="noopener">Stonehenge gains a licence for legal civil weddings, with ceremonies planned from 2027. BBC and Sky quote different price figures, so the precise package cost should be checked directly rather than treated as one agreed price.</a></li><li><a href="https://x.com/BBCNews/status/2129875360355430522" target="_blank" rel="noopener">Welsh transport: the new Butetown station initially has just one train service a week.</a></li><li><a href="https://x.com/BBCNews/status/2129875362188308521" target="_blank" rel="noopener">Welsh wildlife: otters make what the BBC describes as a remarkable return to rivers after 50 years.</a></li><li><a href="https://x.com/BBCNews/status/2129977348153843898" target="_blank" rel="noopener">London art: a Banksy tribute to Michael Caine appears in the centre of the city.</a></li><li><a href="https://x.com/SkyNews/status/2129627434907533466" target="_blank" rel="noopener">Surrey, England: police find a missing four-year-old boy dead in a pond; subsequent coverage follows the Bellfields community's mourning.</a></li><li><a href="https://x.com/BBCNews/status/2129967099359469994" target="_blank" rel="noopener">England inquest: an inquest is told that 16-year-old Wania Islam died from neck compression. The headline alone does not establish responsibility or the circumstances.</a></li><li><a href="https://x.com/BBCNews/status/2129980729232650510" target="_blank" rel="noopener">London Heathrow: an American Airlines pilot found with cocaine while drunk is sentenced.</a></li><li><a href="https://x.com/SkyNews/status/2129693234087460925" target="_blank" rel="noopener">BBC funding: public reaction to a possible extension of the licence fee to streaming viewers includes calls for advertising. These are proposals and reactions, not an enacted new charge.</a></li><li><a href="https://x.com/SkyNews/status/2129953122030100712" target="_blank" rel="noopener">UK retail: the boss of Poundland's owner steps aside from a retail-charity ambassador role amid criticism.</a></li><li><a href="https://x.com/BBCNews/status/2129952387532038485" target="_blank" rel="noopener">Manchester culture: rapper Nemzzz discusses maintaining his Mancunian roots while building an international career.</a></li></ul>
+  </details></section><section id="notes"><h2>📌 Notes & anomalies</h2><ul><li>The Following interval passed an exact-cursor replay audit across 64 overlapping snapshots. Counts describe the collected corpus, not the number of selected stories.</li><li>Related posts are grouped by topic. News outlets and their reposts appear only in the combined UK-focused section; DutchNewsNL retains its own English-language section without the UK filter.</li><li>Following timestamps are derived from X post IDs. Reposts retain the original author and original timestamp; old originals outside the frozen interval are not counted as new originals.</li><li>Summaries preserve the language of the actual source text. Long selected posts and the Agent Host Protocol engineering article were opened; opinions, anecdotal results and research claims remain attributed.</li><li>The Stonehenge reports quote different wedding prices. No single package price is inferred. Algorithmic suggestions can be older than, or later than, the frozen Following interval.</li></ul></section><footer><p>Generated by Arnold · cursor: <code>2129983871899062621</code></p></footer>
+<button id="theme-toggle" aria-label="Toggle dark mode" style="position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.3rem;cursor:pointer;z-index:99;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15)">🌙</button>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  var root=document.documentElement;
+  var stored=localStorage.getItem('digest-theme');
+  if(stored){root.setAttribute('data-theme',stored);}
+  function update(){var t=root.getAttribute('data-theme');btn.textContent=t==='dark'?'☀️':'🌙';}
+  update();
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    localStorage.setItem('digest-theme',next);
+    update();
+  });
+})()
+</script>
+</body>
+</html>
